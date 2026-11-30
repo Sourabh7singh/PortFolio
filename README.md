@@ -8,7 +8,6 @@ A highly polished, recruiter-focused developer portfolio built with **Next.js 16
 - **Glassmorphic UI**: Components heavily utilize `backdrop-blur` and semi-transparent backgrounds to create a high-end, modern look.
 - **Micro-Interactions**: Elegant, staggered scroll animations powered by Framer Motion, along with subtle hover-scaling and interactive shadows across all clickable elements and cards.
 - **Skills Matrix**: A clearly categorized skills section (Frontend, Backend, Architecture) with tailored visual badges for high scannability.
-- **Sleek Contact Form**: An animated, visually appealing contact form with simulated interaction states.
 - **Next.js App Router**: Optimized routing and performance via `src/app`.
 
 ## 🛠 Tech Stack
@@ -41,7 +40,7 @@ To run this project locally:
 
 ## 📝 Folder Structure Highlights
 
-- `/src/app`: Contains the main application routes (`/about`, `/projects`, `/contact`).
+- `/src/app`: Contains the main application routes (`/about`, `/projects`).
 - `/src/components`: UI elements shared across pages (`Navbar`, `Hero`, `ProjectCard`, `Footer`).
 - `/src/data`: Holds static project definitions (`projects.js`).
 

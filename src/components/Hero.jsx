@@ -67,13 +67,6 @@ export default function Hero() {
             🚀 View Projects
           </Link>
 
-          <Link
-            href="/contact"
-            className="px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl border border-border bg-surface text-foreground hover:bg-surface-2 transition duration-300 text-sm sm:text-base"
-          >
-            📩 Contact Me
-          </Link>
-
         </div>
       </section>
 
