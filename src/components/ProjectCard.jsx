@@ -22,6 +22,14 @@ const GithubIcon = ({ size = 24, className = "" }) => (
   </svg>
 );
 
+const chipHoverColors = [
+  "group-hover:border-green-500/40 group-hover:bg-green-500/10 group-hover:text-green-600 dark:group-hover:text-green-400",
+  "group-hover:border-blue-500/40 group-hover:bg-blue-500/10 group-hover:text-blue-600 dark:group-hover:text-blue-400",
+  "group-hover:border-amber-500/40 group-hover:bg-amber-500/10 group-hover:text-amber-600 dark:group-hover:text-amber-400",
+  "group-hover:border-purple-500/40 group-hover:bg-purple-500/10 group-hover:text-purple-600 dark:group-hover:text-purple-400",
+  "group-hover:border-rose-500/40 group-hover:bg-rose-500/10 group-hover:text-rose-600 dark:group-hover:text-rose-400",
+];
+
 export default function ProjectCard({ project }) {
   const cardRef = useRef(null);
   const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0, glareX: 50, glareY: 50 });
@@ -52,14 +60,14 @@ export default function ProjectCard({ project }) {
       whileHover={{ y: -8 }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="group relative flex flex-col justify-between h-full border border-border bg-surface p-6 md:p-8 rounded-3xl hover:border-foreground/30 hover:shadow-lg transition-shadow duration-500"
+      className="group relative flex flex-col justify-between h-full border border-border bg-surface p-6 md:p-8 rounded-3xl hover:border-green-500/40 hover:shadow-[0_20px_50px_rgba(34,197,94,0.12)] transition-all duration-500"
       style={{
         transform: `perspective(1000px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
         transition: "transform 0.15s ease-out",
       }}
     >
       {/* Overlay on hover */}
-      <div className="absolute inset-0 rounded-3xl bg-foreground/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+      <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-green-500/10 via-transparent to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
       {/* Glare / light streak */}
       <div
@@ -76,7 +84,7 @@ export default function ProjectCard({ project }) {
             href={project.live} 
             target="_blank" 
             rel="noopener noreferrer"
-            className="flex items-center justify-between gap-2 text-foreground hover:text-muted transition-all group/link"
+            className="flex items-center justify-between gap-2 text-foreground hover:text-green-600 dark:hover:text-green-400 transition-all group/link"
             >
               {project.title}
               <ExternalLink size={30} className="group-hover/link:scale-110 transition-transform" />
@@ -92,8 +100,8 @@ export default function ProjectCard({ project }) {
             <h3 className="text-xs font-bold uppercase tracking-widest text-subtle mb-3">Key Features</h3>
             <ul className="space-y-2">
               {project.features.map((feature, idx) => (
-                <li key={idx} className="flex items-start gap-2 text-sm text-muted">
-                  <CheckCircle2 size={14} className="mt-1 text-foreground flex-shrink-0" />
+                <li key={idx} className="flex items-start gap-2 text-sm text-muted transition-colors duration-300 group-hover:text-foreground">
+                  <CheckCircle2 size={14} className="mt-1 text-subtle transition-colors duration-300 group-hover:text-green-500 dark:group-hover:text-green-400 flex-shrink-0" />
                   <span>{feature}</span>
                 </li>
               ))}
@@ -105,7 +113,7 @@ export default function ProjectCard({ project }) {
           {project.tech.map((techItem, index) => (
             <span 
               key={index}
-              className="text-[10px] md:text-xs font-bold px-3 py-1 rounded-full bg-surface-2 text-muted border border-border hover:border-foreground/30 transition-all duration-300"
+              className={`text-[10px] md:text-xs font-bold px-3 py-1 rounded-full bg-surface-2 text-muted border border-border transition-all duration-300 group-hover:-translate-y-0.5 ${chipHoverColors[index % chipHoverColors.length]}`}
             >
               {techItem}
             </span>
@@ -120,7 +128,7 @@ export default function ProjectCard({ project }) {
               href={project.github} 
               target="_blank" 
               rel="noopener noreferrer"
-              className="flex items-center gap-2 text-sm text-muted hover:text-foreground transition-all group/link"
+              className="flex items-center gap-2 text-sm text-muted hover:text-green-600 dark:hover:text-green-400 transition-all group/link"
             >
               <GithubIcon size={18} className="group-hover/link:scale-110 transition-transform" />
               <span className="font-medium">Source</span>
