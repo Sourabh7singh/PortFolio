@@ -18,7 +18,7 @@ export default function AboutPage() {
 
 
   return (
-    <main className="min-h-screen px-6 md:px-16 py-16 md:py-24 bg-gradient-to-b from-[#0b0f1a] to-[#0f172a] relative z-[2]">
+    <main className="min-h-screen px-6 md:px-16 py-16 md:py-24 bg-background text-foreground relative z-[2]">
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: -20 }}
@@ -30,12 +30,12 @@ export default function AboutPage() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.1, duration: 0.5 }}
-            className="inline-block px-4 py-1.5 mb-6 text-xs font-bold tracking-[0.2em] uppercase text-purple-400 border border-purple-500/30 rounded-full bg-purple-500/5 shadow-[0_0_20px_rgba(168,85,247,0.15)]"
+            className="inline-block px-4 py-1.5 mb-6 text-xs font-bold tracking-[0.2em] uppercase text-foreground border border-border rounded-full bg-surface"
           >
             About
           </motion.span>
-          <h1 className="text-3xl md:text-6xl font-extrabold mb-6 tracking-tight">
-            About <span className="bg-gradient-to-r from-purple-400 to-blue-500 text-transparent bg-clip-text">Me</span>
+          <h1 className="text-3xl md:text-6xl font-extrabold mb-6 tracking-tight text-foreground">
+            About <span className="text-foreground">Me</span>
           </h1>
         </motion.div>
 
@@ -53,27 +53,27 @@ export default function AboutPage() {
             initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="space-y-6 text-gray-400 leading-relaxed text-lg"
+            className="space-y-6 text-muted leading-relaxed text-lg"
           >
             <p>
-              Hi! I'm <span className="text-white font-semibold">Saurabh Singh</span>, a passionate Full Stack Developer focused on building highly scalable, performant, and user-centric web applications.
+              Hi! I'm <span className="text-foreground font-semibold">Saurabh Singh</span>, a passionate Full Stack Developer focused on building highly scalable, performant, and user-centric web applications.
             </p>
             <p>
               I thrive on architecting full digital ecosystems. Whether it's designing a polished glassmorphism interface with Next.js or engineering a real-time hyper-local platform utilizing Socket.io and Redis, I love solving complex engineering challenges.
             </p>
-            <div className="flex items-center gap-3 mt-8 p-5 rounded-2xl bg-purple-500/10 border border-purple-500/20 backdrop-blur-sm">
-              <Sparkles className="text-purple-400 w-8 h-8 flex-shrink-0" />
-              <p className="text-purple-200 text-sm md:text-base font-medium">
+            <div className="flex items-center gap-3 mt-8 p-5 rounded-2xl bg-surface border border-border">
+              <Sparkles className="text-foreground w-8 h-8 flex-shrink-0" />
+              <p className="text-foreground text-sm md:text-base font-medium">
                 "Continuously learning and exploring the edges of modern web capability."
               </p>
             </div>
 
             {/* JOURNEY TIMELINE */}
             <div className="mt-10">
-              <h3 className="text-xl font-bold text-white mb-6">My Journey</h3>
+              <h3 className="text-xl font-bold text-foreground mb-6">My Journey</h3>
               <div className="space-y-0 relative">
                 {/* Vertical line */}
-                <div className="absolute left-[7px] top-2 bottom-2 w-[2px] bg-gradient-to-b from-purple-500 via-blue-500 to-purple-500/20" />
+                <div className="absolute left-[7px] top-2 bottom-2 w-[2px] bg-border" />
 
                 {journey.map((item, i) => (
                   <motion.div
@@ -85,11 +85,11 @@ export default function AboutPage() {
                     className="flex gap-4 pb-6 relative"
                   >
                     {/* Dot */}
-                    <div className="w-4 h-4 mt-1 rounded-full bg-purple-500 border-2 border-[#0b0f1a] flex-shrink-0 z-10 shadow-[0_0_10px_rgba(168,85,247,0.5)]" />
+                    <div className="w-4 h-4 mt-1 rounded-full bg-foreground border-2 border-background flex-shrink-0 z-10" />
                     <div>
-                      <span className="text-xs font-bold text-purple-400 tracking-wider">{item.year}</span>
-                      <h4 className="text-white font-semibold text-sm">{item.title}</h4>
-                      <p className="text-gray-500 text-xs mt-0.5">{item.desc}</p>
+                      <span className="text-xs font-bold text-muted tracking-wider">{item.year}</span>
+                      <h4 className="text-foreground font-semibold text-sm">{item.title}</h4>
+                      <p className="text-subtle text-xs mt-0.5">{item.desc}</p>
                     </div>
                   </motion.div>
                 ))}
@@ -105,17 +105,17 @@ export default function AboutPage() {
             className="space-y-8"
           >
             {/* Frontend */}
-            <motion.div variants={itemVariants} className="p-6 rounded-2xl border border-gray-800/60 bg-[#1e293b]/30 backdrop-blur-sm shadow-xl hover:border-blue-500/30 transition-colors duration-300">
+            <motion.div variants={itemVariants} className="p-6 rounded-2xl border border-border bg-surface shadow-sm hover:border-foreground/20 transition-colors duration-300">
               <div className="flex items-center gap-3 mb-4">
-                <Code2 className="text-blue-400" />
-                <h3 className="text-xl font-bold text-white">Frontend</h3>
+                <Code2 className="text-foreground" />
+                <h3 className="text-xl font-bold text-foreground">Frontend</h3>
               </div>
               <div className="flex flex-wrap gap-2">
                 {skills.Frontend.map((skill, i) => (
                   <motion.span
                     key={i}
                     whileHover={{ scale: 1.1, y: -2 }}
-                    className="px-3 py-1.5 text-xs font-semibold rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/20 cursor-default hover:bg-blue-500/20 hover:border-blue-400/40 transition-colors"
+                    className="px-3 py-1.5 text-xs font-semibold rounded-full bg-surface-2 text-foreground border border-border cursor-default hover:border-foreground/30 transition-colors"
                   >
                     {skill}
                   </motion.span>
@@ -124,17 +124,17 @@ export default function AboutPage() {
             </motion.div>
 
             {/* Backend */}
-            <motion.div variants={itemVariants} className="p-6 rounded-2xl border border-gray-800/60 bg-[#1e293b]/30 backdrop-blur-sm shadow-xl hover:border-green-500/30 transition-colors duration-300">
+            <motion.div variants={itemVariants} className="p-6 rounded-2xl border border-border bg-surface shadow-sm hover:border-foreground/20 transition-colors duration-300">
               <div className="flex items-center gap-3 mb-4">
-                <Server className="text-green-400" />
-                <h3 className="text-xl font-bold text-white">Backend</h3>
+                <Server className="text-foreground" />
+                <h3 className="text-xl font-bold text-foreground">Backend</h3>
               </div>
               <div className="flex flex-wrap gap-2">
                 {skills.Backend.map((skill, i) => (
                   <motion.span
                     key={i}
                     whileHover={{ scale: 1.1, y: -2 }}
-                    className="px-3 py-1.5 text-xs font-semibold rounded-full bg-green-500/10 text-green-300 border border-green-500/20 cursor-default hover:bg-green-500/20 hover:border-green-400/40 transition-colors"
+                    className="px-3 py-1.5 text-xs font-semibold rounded-full bg-surface-2 text-foreground border border-border cursor-default hover:border-foreground/30 transition-colors"
                   >
                     {skill}
                   </motion.span>
@@ -143,17 +143,17 @@ export default function AboutPage() {
             </motion.div>
 
             {/* Tools */}
-            <motion.div variants={itemVariants} className="p-6 rounded-2xl border border-gray-800/60 bg-[#1e293b]/30 backdrop-blur-sm shadow-xl hover:border-purple-500/30 transition-colors duration-300">
+            <motion.div variants={itemVariants} className="p-6 rounded-2xl border border-border bg-surface shadow-sm hover:border-foreground/20 transition-colors duration-300">
               <div className="flex items-center gap-3 mb-4">
-                <Wrench className="text-purple-400" />
-                <h3 className="text-xl font-bold text-white">Tools & Architecture</h3>
+                <Wrench className="text-foreground" />
+                <h3 className="text-xl font-bold text-foreground">Tools & Architecture</h3>
               </div>
               <div className="flex flex-wrap gap-2">
                 {skills.Tools.map((skill, i) => (
                   <motion.span
                     key={i}
                     whileHover={{ scale: 1.1, y: -2 }}
-                    className="px-3 py-1.5 text-xs font-semibold rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/20 cursor-default hover:bg-purple-500/20 hover:border-purple-400/40 transition-colors"
+                    className="px-3 py-1.5 text-xs font-semibold rounded-full bg-surface-2 text-foreground border border-border cursor-default hover:border-foreground/30 transition-colors"
                   >
                     {skill}
                   </motion.span>

@@ -48,7 +48,7 @@ export default function MouseGlow() {
           left: position.x - 250,
           top: position.y - 250,
           background:
-            "radial-gradient(circle, rgba(168, 85, 247, 0.06) 0%, rgba(59, 130, 246, 0.03) 40%, transparent 70%)",
+            "radial-gradient(circle, rgba(128, 128, 128, 0.06) 0%, rgba(128, 128, 128, 0.03) 40%, transparent 70%)",
           transition: "left 0.15s ease-out, top 0.15s ease-out",
         }}
       />

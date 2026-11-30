@@ -52,48 +52,48 @@ export default function ProjectCard({ project }) {
       whileHover={{ y: -8 }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="group relative flex flex-col justify-between h-full border border-gray-800/60 bg-[#1e293b]/20 backdrop-blur-md p-6 md:p-8 rounded-3xl hover:border-purple-500/40 hover:shadow-[0_20px_50px_rgba(168,85,247,0.1)] transition-shadow duration-500"
+      className="group relative flex flex-col justify-between h-full border border-border bg-surface p-6 md:p-8 rounded-3xl hover:border-foreground/30 hover:shadow-lg transition-shadow duration-500"
       style={{
         transform: `perspective(1000px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
         transition: "transform 0.15s ease-out",
       }}
     >
-      {/* Gradient overlay on hover */}
-      <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-purple-600/5 to-blue-600/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+      {/* Overlay on hover */}
+      <div className="absolute inset-0 rounded-3xl bg-foreground/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
       {/* Glare / light streak */}
       <div
         className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
         style={{
-          background: `radial-gradient(circle at ${tilt.glareX}% ${tilt.glareY}%, rgba(255,255,255,0.06) 0%, transparent 60%)`,
+          background: `radial-gradient(circle at ${tilt.glareX}% ${tilt.glareY}%, rgba(127,127,127,0.10) 0%, transparent 60%)`,
         }}
       />
       
       <div className="relative z-10">
-        <h2 className="text-xl md:text-3xl font-bold text-white group-hover:text-purple-400 transition-colors duration-300 mb-3">
+        <h2 className="text-xl md:text-3xl font-bold text-foreground transition-colors duration-300 mb-3">
           {project.live && project.live !== "#" ? (
             <a 
             href={project.live} 
             target="_blank" 
             rel="noopener noreferrer"
-            className="flex items-center justify-between gap-2 text-purple-400 hover:text-purple-300 transition-all group/link"
+            className="flex items-center justify-between gap-2 text-foreground hover:text-muted transition-all group/link"
             >
               {project.title}
               <ExternalLink size={30} className="group-hover/link:scale-110 transition-transform" />
             </a>
           ) : project.title }
         </h2>
-        <p className="text-gray-400 mb-6 text-[13px] md:text-base leading-relaxed">
+        <p className="text-muted mb-6 text-[13px] md:text-base leading-relaxed">
           {project.description}
         </p>
 
         {project.features && project.features.length > 0 && (
           <div className="mb-6 space-y-2">
-            <h3 className="text-xs font-bold uppercase tracking-widest text-gray-500 mb-3">Key Features</h3>
+            <h3 className="text-xs font-bold uppercase tracking-widest text-subtle mb-3">Key Features</h3>
             <ul className="space-y-2">
               {project.features.map((feature, idx) => (
-                <li key={idx} className="flex items-start gap-2 text-sm text-gray-300">
-                  <CheckCircle2 size={14} className="mt-1 text-purple-500 flex-shrink-0" />
+                <li key={idx} className="flex items-start gap-2 text-sm text-muted">
+                  <CheckCircle2 size={14} className="mt-1 text-foreground flex-shrink-0" />
                   <span>{feature}</span>
                 </li>
               ))}
@@ -105,7 +105,7 @@ export default function ProjectCard({ project }) {
           {project.tech.map((techItem, index) => (
             <span 
               key={index}
-              className="text-[10px] md:text-xs font-bold px-3 py-1 rounded-full bg-white/5 text-gray-300 border border-white/10 hover:border-purple-500/30 hover:bg-purple-500/5 transition-all duration-300"
+              className="text-[10px] md:text-xs font-bold px-3 py-1 rounded-full bg-surface-2 text-muted border border-border hover:border-foreground/30 transition-all duration-300"
             >
               {techItem}
             </span>
@@ -113,14 +113,14 @@ export default function ProjectCard({ project }) {
         </div>
       </div>
 
-      <div className="relative z-10 flex items-center justify-between mt-auto pt-6 border-t border-gray-800/50">
+      <div className="relative z-10 flex items-center justify-between mt-auto pt-6 border-t border-border">
         <div className="flex items-center gap-4">
           {project.github !== "#" && (
             <a 
               href={project.github} 
               target="_blank" 
               rel="noopener noreferrer"
-              className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-all group/link"
+              className="flex items-center gap-2 text-sm text-muted hover:text-foreground transition-all group/link"
             >
               <GithubIcon size={18} className="group-hover/link:scale-110 transition-transform" />
               <span className="font-medium">Source</span>

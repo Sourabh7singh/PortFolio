@@ -152,7 +152,7 @@ function LoadingFallback() {
   return (
     <mesh>
       <sphereGeometry args={[0.5, 16, 16]} />
-      <meshStandardMaterial color="#a855f7" wireframe transparent opacity={0.3} />
+      <meshStandardMaterial color="#9ca3af" wireframe transparent opacity={0.3} />
     </mesh>
   );
 }
@@ -173,12 +173,12 @@ export default function RobotScene() {
       style={{ height: "520px" }}
     >
       {/* 💬 Speech Bubble */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 bg-white/10 backdrop-blur-md px-4 py-2 rounded-xl text-sm text-white border border-white/20 animate-bounce z-20 whitespace-nowrap">
+      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 bg-surface backdrop-blur-md px-4 py-2 rounded-xl text-sm text-foreground border border-border animate-bounce z-20 whitespace-nowrap">
         Show Projects?
       </div>
 
       {/* Click hint */}
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 text-gray-500 text-xs z-20 opacity-60 hidden md:block">
+      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 text-subtle text-xs z-20 opacity-60 hidden md:block">
         Click the robot to view projects
       </div>
 
@@ -191,7 +191,7 @@ export default function RobotScene() {
       >
         <ambientLight intensity={1.4} />
         <directionalLight position={[2, 3, 2]} intensity={0.8} />
-        <directionalLight position={[-2, 1, -1]} intensity={0.9} color="#a855f7" />
+        <directionalLight position={[-2, 1, -1]} intensity={0.9} color="#ffffff" />
 
         <Suspense fallback={<LoadingFallback />}>
           <Robot isMobile={isMobile} />

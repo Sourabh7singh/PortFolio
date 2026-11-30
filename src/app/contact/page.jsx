@@ -57,7 +57,7 @@ function DotGrid() {
 
           ctx.beginPath();
           ctx.arc(x, y, dotSize, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(168, 85, 247, ${dotOpacity})`;
+          ctx.fillStyle = `rgba(128, 128, 128, ${dotOpacity})`;
           ctx.fill();
         }
       }
@@ -92,7 +92,7 @@ function ConfettiParticles() {
     delay: Math.random() * 0.5,
     duration: 1 + Math.random() * 1.5,
     size: 4 + Math.random() * 6,
-    color: ["#a855f7", "#3b82f6", "#10b981", "#f59e0b", "#ec4899"][Math.floor(Math.random() * 5)],
+    color: ["#6b7280", "#9ca3af", "#4b5563", "#a1a1aa", "#71717a"][Math.floor(Math.random() * 5)],
   }));
 
   return (
@@ -150,7 +150,7 @@ export default function Contact() {
   ];
 
   return (
-    <main className="min-h-screen px-6 md:px-16 py-16 md:py-24 bg-gradient-to-b from-[#0b0f1a] to-[#0f172a] relative overflow-hidden z-[2]">
+    <main className="min-h-screen px-6 md:px-16 py-16 md:py-24 bg-background text-foreground relative overflow-hidden z-[2]">
       {/* Dot Grid Background */}
       <DotGrid />
 
@@ -165,14 +165,14 @@ export default function Contact() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.1, duration: 0.5 }}
-            className="inline-block px-4 py-1.5 mb-6 text-xs font-bold tracking-[0.2em] uppercase text-purple-400 border border-purple-500/30 rounded-full bg-purple-500/5 shadow-[0_0_20px_rgba(168,85,247,0.15)]"
+            className="inline-block px-4 py-1.5 mb-6 text-xs font-bold tracking-[0.2em] uppercase text-foreground border border-border rounded-full bg-surface"
           >
             Contact
           </motion.span>
-          <h1 className="text-3xl md:text-6xl font-extrabold mb-6 tracking-tight">
-            Get In <span className="bg-gradient-to-r from-purple-400 to-blue-500 text-transparent bg-clip-text">Touch</span>
+          <h1 className="text-3xl md:text-6xl font-extrabold mb-6 tracking-tight text-foreground">
+            Get In <span className="text-foreground">Touch</span>
           </h1>
-          <p className="text-gray-400 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+          <p className="text-muted text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
             Have a project in mind or want to discuss opportunities? I'd love to hear from you. Drop me a message below!
           </p>
         </motion.div>
@@ -188,14 +188,14 @@ export default function Contact() {
             <motion.div
               key={i}
               whileHover={{ y: -4, scale: 1.02 }}
-              className="flex items-center gap-3 p-4 rounded-2xl bg-[#1e293b]/30 border border-gray-800/60 backdrop-blur-sm"
+              className="flex items-center gap-3 p-4 rounded-2xl bg-surface border border-border"
             >
-              <div className="p-2 rounded-lg bg-purple-500/10 text-purple-400">
+              <div className="p-2 rounded-lg bg-surface-2 text-foreground">
                 {info.icon}
               </div>
               <div>
-                <p className="text-xs text-gray-500 font-medium">{info.label}</p>
-                <p className="text-sm text-white font-semibold">{info.value}</p>
+                <p className="text-xs text-subtle font-medium">{info.label}</p>
+                <p className="text-sm text-foreground font-semibold">{info.value}</p>
               </div>
             </motion.div>
           ))}
@@ -205,23 +205,23 @@ export default function Contact() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="bg-[#1e293b]/30 backdrop-blur-sm border border-gray-800/60 p-6 md:p-10 rounded-3xl shadow-2xl relative overflow-hidden"
+          className="bg-surface border border-border p-6 md:p-10 rounded-3xl shadow-sm relative overflow-hidden"
         >
           {/* Success confetti */}
           {isSubmitted && <ConfettiParticles />}
 
           {/* Subtle glow behind form */}
-          <div className="absolute top-0 right-0 w-64 h-64 bg-purple-500/10 blur-[80px] rounded-full pointer-events-none"></div>
-          <div className="absolute bottom-0 left-0 w-48 h-48 bg-blue-500/10 blur-[80px] rounded-full pointer-events-none"></div>
+          <div className="absolute top-0 right-0 w-64 h-64 bg-foreground/5 blur-[80px] rounded-full pointer-events-none"></div>
+          <div className="absolute bottom-0 left-0 w-48 h-48 bg-foreground/5 blur-[80px] rounded-full pointer-events-none"></div>
           
           <form onSubmit={handleSubmit} className="relative z-10 space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Name Field */}
               <div className="space-y-2">
-                <label className="text-sm font-medium text-gray-300 flex items-center gap-2">
+                <label className="text-sm font-medium text-muted flex items-center gap-2">
                   <User size={16} /> Name
                 </label>
-                <div className={`relative rounded-xl transition-all duration-300 ${focusedField === "name" ? "shadow-[0_0_20px_rgba(168,85,247,0.2)]" : ""}`}>
+                <div className={`relative rounded-xl transition-all duration-300 ${focusedField === "name" ? "shadow-[0_0_0_3px_rgba(127,127,127,0.15)]" : ""}`}>
                   <input 
                     type="text" 
                     name="name" 
@@ -231,17 +231,17 @@ export default function Contact() {
                     onBlur={() => setFocusedField(null)}
                     required
                     placeholder="John Doe"
-                    className="w-full bg-[#0b0f1a]/50 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-colors placeholder:text-gray-600"
+                    className="w-full bg-background border border-border rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-foreground focus:ring-1 focus:ring-foreground transition-colors placeholder:text-subtle"
                   />
                 </div>
               </div>
 
               {/* Email Field */}
               <div className="space-y-2">
-                <label className="text-sm font-medium text-gray-300 flex items-center gap-2">
+                <label className="text-sm font-medium text-muted flex items-center gap-2">
                   <Mail size={16} /> Email
                 </label>
-                <div className={`relative rounded-xl transition-all duration-300 ${focusedField === "email" ? "shadow-[0_0_20px_rgba(168,85,247,0.2)]" : ""}`}>
+                <div className={`relative rounded-xl transition-all duration-300 ${focusedField === "email" ? "shadow-[0_0_0_3px_rgba(127,127,127,0.15)]" : ""}`}>
                   <input 
                     type="email" 
                     name="email" 
@@ -251,7 +251,7 @@ export default function Contact() {
                     onBlur={() => setFocusedField(null)}
                     required
                     placeholder="john@example.com"
-                    className="w-full bg-[#0b0f1a]/50 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-colors placeholder:text-gray-600"
+                    className="w-full bg-background border border-border rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-foreground focus:ring-1 focus:ring-foreground transition-colors placeholder:text-subtle"
                   />
                 </div>
               </div>
@@ -259,10 +259,10 @@ export default function Contact() {
 
             {/* Message Field */}
             <div className="space-y-2">
-              <label className="text-sm font-medium text-gray-300 flex items-center gap-2">
+              <label className="text-sm font-medium text-muted flex items-center gap-2">
                 <MessageSquare size={16} /> Message
               </label>
-              <div className={`relative rounded-xl transition-all duration-300 ${focusedField === "message" ? "shadow-[0_0_20px_rgba(168,85,247,0.2)]" : ""}`}>
+              <div className={`relative rounded-xl transition-all duration-300 ${focusedField === "message" ? "shadow-[0_0_0_3px_rgba(127,127,127,0.15)]" : ""}`}>
                 <textarea 
                   name="message" 
                   value={formData.message}
@@ -272,7 +272,7 @@ export default function Contact() {
                   required
                   rows={5}
                   placeholder="How can I help you?"
-                  className="w-full bg-[#0b0f1a]/50 border border-gray-700 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-purple-500 focus:ring-1 focus:ring-purple-500 transition-colors resize-none placeholder:text-gray-600"
+                  className="w-full bg-background border border-border rounded-xl px-4 py-3 text-foreground focus:outline-none focus:border-foreground focus:ring-1 focus:ring-foreground transition-colors resize-none placeholder:text-subtle"
                 />
               </div>
             </div>
@@ -284,15 +284,15 @@ export default function Contact() {
                 disabled={isSubmitting}
                 whileHover={!isSubmitting ? { scale: 1.03 } : {}}
                 whileTap={!isSubmitting ? { scale: 0.97 } : {}}
-                className={`group flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-medium text-white transition-all duration-300 w-full sm:w-auto
+                className={`group flex items-center justify-center gap-2 px-8 py-3.5 rounded-xl font-medium transition-all duration-300 w-full sm:w-auto
                   ${isSubmitting 
-                    ? "bg-gray-700 cursor-not-allowed" 
-                    : "bg-gradient-to-r from-purple-500 to-blue-500 hover:shadow-[0_0_30px_rgba(168,85,247,0.4)]"
+                    ? "bg-surface-2 text-subtle cursor-not-allowed" 
+                    : "bg-foreground text-background hover:opacity-90"
                   }
                 `}
               >
                 {isSubmitting ? (
-                  <span className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+                  <span className="w-5 h-5 border-2 border-background/30 border-t-background rounded-full animate-spin"></span>
                 ) : (
                   <>
                     Send Message 
@@ -306,7 +306,7 @@ export default function Contact() {
                   initial={{ opacity: 0, x: 20 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0 }}
-                  className="flex items-center gap-2 text-green-400 bg-green-400/10 px-4 py-2 rounded-lg border border-green-400/20"
+                  className="flex items-center gap-2 text-foreground bg-surface px-4 py-2 rounded-lg border border-border"
                 >
                   <CheckCircle2 size={18} />
                   <span className="text-sm font-medium">Message sent!</span>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useEffect, useState } from "react";
 
 export default function ParticleBackground() {
   const canvasRef = useRef(null);
@@ -41,7 +41,7 @@ export default function ParticleBackground() {
         vx: (Math.random() - 0.5) * 0.4,
         vy: (Math.random() - 0.5) * 0.4,
         radius: Math.random() * 1.5 + 0.5,
-        color: Math.random() > 0.5 ? "168, 85, 247" : "59, 130, 246", // purple or blue
+        color: Math.random() > 0.5 ? "150, 150, 150" : "110, 110, 110", // gray tones
         opacity: Math.random() * 0.5 + 0.2,
       });
     }
@@ -104,7 +104,7 @@ export default function ParticleBackground() {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(168, 85, 247, ${alpha})`;
+            ctx.strokeStyle = `rgba(130, 130, 130, ${alpha})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }

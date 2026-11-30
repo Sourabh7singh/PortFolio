@@ -32,13 +32,13 @@ export default function AnimatedCounter({ target, suffix = "", label, icon, dura
       initial={{ opacity: 0, scale: 0.8 }}
       animate={isInView ? { opacity: 1, scale: 1 } : {}}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      className="flex flex-col items-center p-6 rounded-2xl bg-[#1e293b]/30 border border-gray-800/60 backdrop-blur-sm"
+      className="flex flex-col items-center p-6 rounded-2xl bg-surface border border-border"
     >
-      <div className="text-purple-400 mb-3">{icon}</div>
-      <span className="text-3xl md:text-4xl font-black bg-gradient-to-r from-purple-400 to-blue-400 text-transparent bg-clip-text">
+      <div className="text-foreground mb-3">{icon}</div>
+      <span className="text-3xl md:text-4xl font-black text-foreground">
         {count}{suffix}
       </span>
-      <span className="text-gray-400 text-sm mt-2 font-medium">{label}</span>
+      <span className="text-muted text-sm mt-2 font-medium">{label}</span>
     </motion.div>
   );
 }
