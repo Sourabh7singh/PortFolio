@@ -145,7 +145,8 @@ export default function Contact() {
   };
 
   const contactInfo = [
-    { icon: <MapPin size={18} />, label: "Location", value: "India" },
+    { icon: <MapPin size={18} />, label: "Location", value: "New Delhi, India" },
+    { icon: <Mail size={18} />, label: "Email", value: "souravhsingh2002@gmail.com" },
     { icon: <Clock size={18} />, label: "Response time", value: "Within 24 hours" },
   ];
 
@@ -195,7 +196,7 @@ export default function Contact() {
               </div>
               <div>
                 <p className="text-xs text-subtle font-medium">{info.label}</p>
-                <p className="text-sm text-foreground font-semibold">{info.value}</p>
+                <p className="text-sm text-foreground font-semibold break-all">{info.value}</p>
               </div>
             </motion.div>
           ))}

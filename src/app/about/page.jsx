@@ -1,9 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Code2, Server, Wrench, Sparkles, Coffee, Rocket, Layers, GitBranch } from "lucide-react";
+import { Code2, Server, Wrench, Sparkles, Coffee, Rocket, Layers, GitBranch, Briefcase, GraduationCap, Award } from "lucide-react";
 import AnimatedCounter from "../../components/AnimatedCounter";
-import { skills,journey } from "@/data/constants";
+import { skills, journey, experience, education, certifications } from "@/data/constants";
 
 export default function AboutPage() {
   const containerVariants = {
@@ -56,7 +56,7 @@ export default function AboutPage() {
             className="space-y-6 text-muted leading-relaxed text-lg"
           >
             <p>
-              Hi! I'm <span className="text-foreground font-semibold">Saurabh Singh</span>, a passionate Full Stack Developer focused on building highly scalable, performant, and user-centric web applications.
+              Hi! I'm <span className="text-foreground font-semibold">Saurabh Singh</span>, a Full Stack Developer with 2+ years of experience building highly scalable, performant, and user-centric web applications.
             </p>
             <p>
               I thrive on architecting full digital ecosystems. Whether it's designing a polished glassmorphism interface with Next.js or engineering a real-time hyper-local platform utilizing Socket.io and Redis, I love solving complex engineering challenges.
@@ -162,6 +162,77 @@ export default function AboutPage() {
             </motion.div>
           </motion.div>
         </div>
+
+        {/* EXPERIENCE */}
+        <section className="mt-16 md:mt-24">
+          <div className="flex items-center gap-3 mb-8">
+            <Briefcase className="text-foreground" size={24} />
+            <h2 className="text-2xl md:text-3xl font-bold text-foreground">Experience</h2>
+          </div>
+          <div className="space-y-4">
+            {experience.map((job, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ delay: i * 0.1, duration: 0.5 }}
+                className="p-6 rounded-2xl border border-border bg-surface"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 mb-3">
+                  <div>
+                    <h3 className="text-lg font-bold text-foreground">{job.role}</h3>
+                    <p className="text-sm text-muted">{job.company} · {job.location}</p>
+                  </div>
+                  <span className="text-xs font-medium text-subtle whitespace-nowrap">{job.period}</span>
+                </div>
+                <ul className="space-y-1.5">
+                  {job.points.map((point, j) => (
+                    <li key={j} className="flex items-start gap-2 text-sm text-muted">
+                      <span className="mt-[7px] w-1 h-1 rounded-full bg-subtle flex-shrink-0" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            ))}
+          </div>
+        </section>
+
+        {/* EDUCATION & CERTIFICATIONS */}
+        <section className="mt-16 md:mt-24 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16">
+          <div>
+            <div className="flex items-center gap-3 mb-6">
+              <GraduationCap className="text-foreground" size={24} />
+              <h2 className="text-2xl md:text-3xl font-bold text-foreground">Education</h2>
+            </div>
+            {education.map((item, i) => (
+              <div key={i} className="p-6 rounded-2xl border border-border bg-surface">
+                <h3 className="text-lg font-bold text-foreground">{item.degree}</h3>
+                <p className="text-sm text-muted mt-1">{item.school}</p>
+                <p className="text-xs text-subtle mt-2">{item.location} · {item.period}</p>
+              </div>
+            ))}
+          </div>
+
+          <div>
+            <div className="flex items-center gap-3 mb-6">
+              <Award className="text-foreground" size={24} />
+              <h2 className="text-2xl md:text-3xl font-bold text-foreground">Certifications</h2>
+            </div>
+            <div className="space-y-3">
+              {certifications.map((cert, i) => (
+                <div key={i} className="flex items-center justify-between gap-4 p-4 rounded-xl border border-border bg-surface">
+                  <div>
+                    <h3 className="text-sm font-semibold text-foreground">{cert.name}</h3>
+                    <p className="text-xs text-subtle mt-0.5">{cert.issuer}</p>
+                  </div>
+                  <span className="text-xs font-medium text-muted whitespace-nowrap">{cert.year}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
       </div>
     </main>
   );

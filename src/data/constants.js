@@ -154,6 +154,7 @@ export const projects = [
 
 export const titles = [
   "Full Stack Developer",
+  "Python Developer",
   "Frontend Engineer",
   "Backend Developer",
   "Software Engineer",
@@ -174,20 +175,82 @@ export const skills = {
     "Node.js",
     "Express",
     "Django",
+    "Django REST Framework",
+    "Flask",
     "MongoDB",
     "PostgreSQL",
+    "MySQL",
     "Prisma ORM",
     "REST APIs",
-    "JWT Authentication"
+    "JWT Authentication",
+    "WebSockets"
   ],
   Tools: [
     "Git & GitHub",
     "Socket.io",
     "Postman",
+    "AWS (Lambda, EC2, SES)",
+    "Linux",
+    "LangChain",
     "Vercel",
     "Figma"
   ]
 };
+
+export const experience = [
+  {
+    role: "Python Developer",
+    company: "Befisc",
+    location: "Noida, India",
+    period: "Jun 2026 – Present",
+    points: [
+      "Deployed serverless AWS Lambda APIs handling 100k+ requests/sec.",
+      "Built SES-based uptime alerts and automated web workflows.",
+    ],
+  },
+  {
+    role: "Software Developer",
+    company: "SATHEE, IIT Kanpur",
+    location: "Noida, India",
+    period: "Jan 2025 – Jun 2026",
+    points: [
+      "Built scalable Django REST APIs for thousands of concurrent users.",
+      "Cut API response time 30–40% and added real-time WebSocket updates.",
+    ],
+  },
+  {
+    role: "Software Developer Intern",
+    company: "SATHEE, IIT Kanpur",
+    location: "Noida, India",
+    period: "Jun 2024 – Jan 2025",
+    points: [
+      "Developed Django backend modules and integrated 50+ REST APIs.",
+      "Automated data workflows, improving team efficiency by 20%.",
+    ],
+  },
+];
+
+export const education = [
+  {
+    degree: "B.Tech — Computer Science & Engineering",
+    school: "Dr. A.P.J. Abdul Kalam Technical University (AKTU)",
+    location: "Lucknow, India",
+    period: "Graduated 2025",
+  },
+];
+
+export const certifications = [
+  {
+    name: "Google Data Analytics Professional Certificate",
+    issuer: "Coursera / Google",
+    year: "2024",
+  },
+  {
+    name: "Python (Basic)",
+    issuer: "Kaggle",
+    year: "2023",
+  },
+];
 
 
 export const journey = [
