@@ -23,7 +23,7 @@ export default function Navbar() {
   return (
     <nav className="sticky top-0 z-50 flex justify-between items-center px-6 md:px-16 py-5 border-b border-border bg-background/80 backdrop-blur-md">
       <Link href="/">
-        <h1 className="text-2xl font-bold text-foreground hover:opacity-80 transition-opacity cursor-pointer">
+        <h1 className="text-2xl font-bold text-foreground hover:text-primary transition-colors cursor-pointer">
           Saurabh
         </h1>
       </Link>
@@ -36,7 +36,7 @@ export default function Navbar() {
             href={link.href} 
             className={`hover:text-foreground transition duration-300 ${
               pathname === link.href 
-                ? "text-foreground relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:bg-foreground" 
+                ? "text-foreground relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-full after:h-0.5 after:rounded-full after:bg-primary" 
                 : ""
             }`}
           >
@@ -46,7 +46,7 @@ export default function Navbar() {
         <button
           onClick={toggleTheme}
           aria-label="Toggle theme"
-          className="p-2 rounded-lg text-muted hover:text-foreground hover:bg-surface transition-colors"
+          className="p-2 rounded-lg text-muted hover:text-primary hover:bg-primary/10 transition-colors"
         >
           <Sun size={20} className="hidden dark:block" />
           <Moon size={20} className="dark:hidden" />
@@ -58,7 +58,7 @@ export default function Navbar() {
         <button
           onClick={toggleTheme}
           aria-label="Toggle theme"
-          className="p-2 rounded-lg text-muted hover:text-foreground hover:bg-surface transition-colors z-50"
+          className="p-2 rounded-lg text-muted hover:text-primary hover:bg-primary/10 transition-colors z-50"
         >
           <Sun size={24} className="hidden dark:block" />
           <Moon size={24} className="dark:hidden" />
@@ -93,7 +93,7 @@ export default function Navbar() {
                   href={link.href} 
                   className={`text-3xl font-bold tracking-tight ${
                     pathname === link.href 
-                      ? "text-foreground" 
+                      ? "text-primary" 
                       : "text-muted hover:text-foreground"
                   } transition-colors`}
                   onClick={() => setIsOpen(false)}

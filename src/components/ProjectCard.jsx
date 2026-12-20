@@ -23,11 +23,8 @@ const GithubIcon = ({ size = 24, className = "" }) => (
 );
 
 const chipHoverColors = [
-  "group-hover:border-green-500/40 group-hover:bg-green-500/10 group-hover:text-green-600 dark:group-hover:text-green-400",
-  "group-hover:border-blue-500/40 group-hover:bg-blue-500/10 group-hover:text-blue-600 dark:group-hover:text-blue-400",
-  "group-hover:border-amber-500/40 group-hover:bg-amber-500/10 group-hover:text-amber-600 dark:group-hover:text-amber-400",
-  "group-hover:border-purple-500/40 group-hover:bg-purple-500/10 group-hover:text-purple-600 dark:group-hover:text-purple-400",
-  "group-hover:border-rose-500/40 group-hover:bg-rose-500/10 group-hover:text-rose-600 dark:group-hover:text-rose-400",
+  "group-hover:border-primary/40 group-hover:bg-primary/10 group-hover:text-primary",
+  "group-hover:border-accent-2/40 group-hover:bg-accent-2/10 group-hover:text-accent-2",
 ];
 
 export default function ProjectCard({ project }) {
@@ -60,20 +57,20 @@ export default function ProjectCard({ project }) {
       whileHover={{ y: -8 }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="group relative flex flex-col justify-between h-full border border-border bg-surface p-6 md:p-8 rounded-3xl hover:border-green-500/40 hover:shadow-[0_20px_50px_rgba(34,197,94,0.12)] transition-all duration-500"
+      className="group relative flex flex-col justify-between h-full border border-border bg-surface p-6 md:p-8 rounded-3xl hover:border-primary/40 hover:shadow-[0_20px_50px_rgba(5,150,105,0.16)] dark:hover:shadow-[0_20px_50px_rgba(52,211,153,0.18)] transition-all duration-500"
       style={{
         transform: `perspective(1000px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
         transition: "transform 0.15s ease-out",
       }}
     >
       {/* Overlay on hover */}
-      <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-green-500/10 via-transparent to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+      <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-primary/10 via-transparent to-accent-2/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
 
       {/* Glare / light streak */}
       <div
         className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
         style={{
-          background: `radial-gradient(circle at ${tilt.glareX}% ${tilt.glareY}%, rgba(127,127,127,0.10) 0%, transparent 60%)`,
+          background: `radial-gradient(circle at ${tilt.glareX}% ${tilt.glareY}%, rgba(52,211,153,0.14) 0%, transparent 60%)`,
         }}
       />
       
@@ -84,7 +81,7 @@ export default function ProjectCard({ project }) {
             href={project.live} 
             target="_blank" 
             rel="noopener noreferrer"
-            className="flex items-center justify-between gap-2 text-foreground hover:text-green-600 dark:hover:text-green-400 transition-all group/link"
+            className="flex items-center justify-between gap-2 text-foreground hover:text-primary transition-all group/link"
             >
               {project.title}
               <ExternalLink size={30} className="group-hover/link:scale-110 transition-transform" />
@@ -101,7 +98,7 @@ export default function ProjectCard({ project }) {
             <ul className="space-y-2">
               {project.features.map((feature, idx) => (
                 <li key={idx} className="flex items-start gap-2 text-sm text-muted transition-colors duration-300 group-hover:text-foreground">
-                  <CheckCircle2 size={14} className="mt-1 text-subtle transition-colors duration-300 group-hover:text-green-500 dark:group-hover:text-green-400 flex-shrink-0" />
+                  <CheckCircle2 size={14} className="mt-1 text-subtle transition-colors duration-300 group-hover:text-primary flex-shrink-0" />
                   <span>{feature}</span>
                 </li>
               ))}
@@ -128,7 +125,7 @@ export default function ProjectCard({ project }) {
               href={project.github} 
               target="_blank" 
               rel="noopener noreferrer"
-              className="flex items-center gap-2 text-sm text-muted hover:text-green-600 dark:hover:text-green-400 transition-all group/link"
+              className="flex items-center gap-2 text-sm text-muted hover:text-primary transition-all group/link"
             >
               <GithubIcon size={18} className="group-hover/link:scale-110 transition-transform" />
               <span className="font-medium">Source</span>

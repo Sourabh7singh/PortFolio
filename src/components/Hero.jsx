@@ -44,12 +44,12 @@ export default function Hero() {
       <section className="flex flex-col justify-center items-center md:items-start text-center md:text-left md:w-1/2 space-y-5 md:space-y-6 order-1 md:order-1">
 
         <h1 className="text-3xl sm:text-4xl md:text-6xl font-black leading-tight text-foreground">
-          Hi, I'm <span className="text-foreground">Saurabh</span>
+          Hi, I'm <span className="text-primary">Saurabh</span>
         </h1>
 
         <h2 className="text-base sm:text-lg md:text-3xl font-semibold text-muted min-h-[28px] md:min-h-[40px]">
           <span className="text-foreground">{text}</span>
-          <span className="ml-1 animate-pulse">|</span>
+          <span className="ml-1 animate-pulse text-primary">|</span>
         </h2>
 
         <p className="text-muted text-sm sm:text-base md:text-lg max-w-lg leading-relaxed">
@@ -57,24 +57,24 @@ export default function Hero() {
           features using Next.js, Socket.io, and modern web technologies.
         </p>
 
-        {/* BUTTONS */}
-        <div className="flex gap-3 sm:gap-4 mt-2 md:mt-4 flex-wrap justify-center md:justify-start">
+
+        {/* <div className="flex gap-3 sm:gap-4 mt-2 md:mt-4 flex-wrap justify-center md:justify-start">
 
           <Link
             href="/projects"
-            className="px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-foreground text-background font-medium shadow-sm hover:opacity-90 hover:scale-105 transition duration-300 text-sm sm:text-base"
+            className="px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-primary text-primary-foreground font-medium shadow-[0_10px_30px_-10px_var(--glow)] hover:bg-primary-hover hover:shadow-[0_18px_40px_-12px_var(--glow)] hover:scale-105 transition duration-300 text-sm sm:text-base"
           >
             🚀 View Projects
           </Link>
 
-        </div>
+        </div> */}
       </section>
 
       {/* RIGHT - ROBOT */}
       <section className="md:w-1/2 w-full flex justify-center items-center relative order-2 md:order-2">
 
         {/* Glow */}
-        <div className="absolute w-[200px] h-[200px] sm:w-[300px] sm:h-[300px] md:w-[450px] md:h-[450px] bg-foreground/5 blur-[100px] md:blur-[120px] rounded-full"></div>
+        <div className="absolute w-[200px] h-[200px] sm:w-[300px] sm:h-[300px] md:w-[450px] md:h-[450px] bg-primary/20 blur-[100px] md:blur-[120px] rounded-full"></div>
 
         {/* Robot */}
         <div className="w-full max-w-[500px] md:max-w-[600px] z-10 flex justify-center">

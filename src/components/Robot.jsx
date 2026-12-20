@@ -173,7 +173,7 @@ export default function RobotScene() {
       style={{ height: "520px" }}
     >
       {/* 💬 Speech Bubble */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 bg-surface backdrop-blur-md px-4 py-2 rounded-xl text-sm text-foreground border border-border animate-bounce z-20 whitespace-nowrap">
+      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 bg-surface/90 backdrop-blur-md px-4 py-2 rounded-xl text-sm text-foreground border border-primary/30 shadow-[0_8px_30px_-12px_var(--glow)] animate-bounce z-20 whitespace-nowrap">
         Show Projects?
       </div>
 
@@ -191,7 +191,7 @@ export default function RobotScene() {
       >
         <ambientLight intensity={1.4} />
         <directionalLight position={[2, 3, 2]} intensity={0.8} />
-        <directionalLight position={[-2, 1, -1]} intensity={0.9} color="#ffffff" />
+        <directionalLight position={[-2, 1, -1]} intensity={0.9} color="#e6f7f0" />
 
         <Suspense fallback={<LoadingFallback />}>
           <Robot isMobile={isMobile} />

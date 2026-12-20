@@ -15,7 +15,8 @@ export default function ScrollProgress() {
       className="fixed top-0 left-0 right-0 h-[3px] z-[60] origin-left"
       style={{
         scaleX,
-        background: "var(--foreground)",
+        background:
+          "linear-gradient(90deg, var(--primary), var(--accent-2))",
       }}
     />
   );

@@ -30,12 +30,12 @@ export default function AboutPage() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.1, duration: 0.5 }}
-            className="inline-block px-4 py-1.5 mb-6 text-xs font-bold tracking-[0.2em] uppercase text-foreground border border-border rounded-full bg-surface"
+            className="inline-block px-4 py-1.5 mb-6 text-xs font-bold tracking-[0.2em] uppercase text-primary border border-primary/25 rounded-full bg-primary/10"
           >
             About
           </motion.span>
           <h1 className="text-3xl md:text-6xl font-extrabold mb-6 tracking-tight text-foreground">
-            About <span className="text-foreground">Me</span>
+            About <span className="text-primary">Me</span>
           </h1>
         </motion.div>
 
@@ -62,7 +62,7 @@ export default function AboutPage() {
               I thrive on architecting full digital ecosystems. Whether it's designing a polished glassmorphism interface with Next.js or engineering a real-time hyper-local platform utilizing Socket.io and Redis, I love solving complex engineering challenges.
             </p>
             <div className="flex items-center gap-3 mt-8 p-5 rounded-2xl bg-surface border border-border">
-              <Sparkles className="text-foreground w-8 h-8 flex-shrink-0" />
+              <Sparkles className="text-primary w-8 h-8 flex-shrink-0" />
               <p className="text-foreground text-sm md:text-base font-medium">
                 "Continuously learning and exploring the edges of modern web capability."
               </p>
@@ -85,9 +85,9 @@ export default function AboutPage() {
                     className="flex gap-4 pb-6 relative"
                   >
                     {/* Dot */}
-                    <div className="w-4 h-4 mt-1 rounded-full bg-foreground border-2 border-background flex-shrink-0 z-10" />
+                    <div className="w-4 h-4 mt-1 rounded-full bg-primary border-2 border-background flex-shrink-0 z-10" />
                     <div>
-                      <span className="text-xs font-bold text-muted tracking-wider">{item.year}</span>
+                      <span className="text-xs font-bold text-primary tracking-wider">{item.year}</span>
                       <h4 className="text-foreground font-semibold text-sm">{item.title}</h4>
                       <p className="text-subtle text-xs mt-0.5">{item.desc}</p>
                     </div>
@@ -105,9 +105,9 @@ export default function AboutPage() {
             className="space-y-8"
           >
             {/* Frontend */}
-            <motion.div variants={itemVariants} className="p-6 rounded-2xl border border-border bg-surface shadow-sm hover:border-foreground/20 transition-colors duration-300">
+            <motion.div variants={itemVariants} className="p-6 rounded-2xl border border-border bg-surface shadow-sm hover:border-primary/30 transition-colors duration-300">
               <div className="flex items-center gap-3 mb-4">
-                <Code2 className="text-foreground" />
+                <Code2 className="text-primary" />
                 <h3 className="text-xl font-bold text-foreground">Frontend</h3>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -115,7 +115,7 @@ export default function AboutPage() {
                   <motion.span
                     key={i}
                     whileHover={{ scale: 1.1, y: -2 }}
-                    className="px-3 py-1.5 text-xs font-semibold rounded-full bg-surface-2 text-foreground border border-border cursor-default hover:border-foreground/30 transition-colors"
+                    className="px-3 py-1.5 text-xs font-semibold rounded-full bg-surface-2 text-foreground border border-border cursor-default hover:border-primary/50 hover:bg-primary/5 transition-colors"
                   >
                     {skill}
                   </motion.span>
@@ -124,9 +124,9 @@ export default function AboutPage() {
             </motion.div>
 
             {/* Backend */}
-            <motion.div variants={itemVariants} className="p-6 rounded-2xl border border-border bg-surface shadow-sm hover:border-foreground/20 transition-colors duration-300">
+            <motion.div variants={itemVariants} className="p-6 rounded-2xl border border-border bg-surface shadow-sm hover:border-primary/30 transition-colors duration-300">
               <div className="flex items-center gap-3 mb-4">
-                <Server className="text-foreground" />
+                <Server className="text-primary" />
                 <h3 className="text-xl font-bold text-foreground">Backend</h3>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -134,7 +134,7 @@ export default function AboutPage() {
                   <motion.span
                     key={i}
                     whileHover={{ scale: 1.1, y: -2 }}
-                    className="px-3 py-1.5 text-xs font-semibold rounded-full bg-surface-2 text-foreground border border-border cursor-default hover:border-foreground/30 transition-colors"
+                    className="px-3 py-1.5 text-xs font-semibold rounded-full bg-surface-2 text-foreground border border-border cursor-default hover:border-primary/50 hover:bg-primary/5 transition-colors"
                   >
                     {skill}
                   </motion.span>
@@ -143,9 +143,9 @@ export default function AboutPage() {
             </motion.div>
 
             {/* Tools */}
-            <motion.div variants={itemVariants} className="p-6 rounded-2xl border border-border bg-surface shadow-sm hover:border-foreground/20 transition-colors duration-300">
+            <motion.div variants={itemVariants} className="p-6 rounded-2xl border border-border bg-surface shadow-sm hover:border-primary/30 transition-colors duration-300">
               <div className="flex items-center gap-3 mb-4">
-                <Wrench className="text-foreground" />
+                <Wrench className="text-primary" />
                 <h3 className="text-xl font-bold text-foreground">Tools & Architecture</h3>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -153,7 +153,7 @@ export default function AboutPage() {
                   <motion.span
                     key={i}
                     whileHover={{ scale: 1.1, y: -2 }}
-                    className="px-3 py-1.5 text-xs font-semibold rounded-full bg-surface-2 text-foreground border border-border cursor-default hover:border-foreground/30 transition-colors"
+                    className="px-3 py-1.5 text-xs font-semibold rounded-full bg-surface-2 text-foreground border border-border cursor-default hover:border-primary/50 hover:bg-primary/5 transition-colors"
                   >
                     {skill}
                   </motion.span>
@@ -166,7 +166,7 @@ export default function AboutPage() {
         {/* EXPERIENCE */}
         <section className="mt-16 md:mt-24">
           <div className="flex items-center gap-3 mb-8">
-            <Briefcase className="text-foreground" size={24} />
+            <Briefcase className="text-primary" size={24} />
             <h2 className="text-2xl md:text-3xl font-bold text-foreground">Experience</h2>
           </div>
           <div className="space-y-4">
@@ -177,7 +177,7 @@ export default function AboutPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ delay: i * 0.1, duration: 0.5 }}
-                className="p-6 rounded-2xl border border-border bg-surface"
+                className="p-6 rounded-2xl border border-border bg-surface hover:border-primary/25 transition-colors duration-300"
               >
                 <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 mb-3">
                   <div>
@@ -189,7 +189,7 @@ export default function AboutPage() {
                 <ul className="space-y-1.5">
                   {job.points.map((point, j) => (
                     <li key={j} className="flex items-start gap-2 text-sm text-muted">
-                      <span className="mt-[7px] w-1 h-1 rounded-full bg-subtle flex-shrink-0" />
+                      <span className="mt-[7px] w-1 h-1 rounded-full bg-primary/70 flex-shrink-0" />
                       <span>{point}</span>
                     </li>
                   ))}
@@ -203,11 +203,11 @@ export default function AboutPage() {
         <section className="mt-16 md:mt-24 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16">
           <div>
             <div className="flex items-center gap-3 mb-6">
-              <GraduationCap className="text-foreground" size={24} />
+              <GraduationCap className="text-primary" size={24} />
               <h2 className="text-2xl md:text-3xl font-bold text-foreground">Education</h2>
             </div>
             {education.map((item, i) => (
-              <div key={i} className="p-6 rounded-2xl border border-border bg-surface">
+              <div key={i} className="p-6 rounded-2xl border border-border bg-surface hover:border-primary/25 transition-colors duration-300">
                 <h3 className="text-lg font-bold text-foreground">{item.degree}</h3>
                 <p className="text-sm text-muted mt-1">{item.school}</p>
                 <p className="text-xs text-subtle mt-2">{item.location} · {item.period}</p>
@@ -217,12 +217,12 @@ export default function AboutPage() {
 
           <div>
             <div className="flex items-center gap-3 mb-6">
-              <Award className="text-foreground" size={24} />
+              <Award className="text-primary" size={24} />
               <h2 className="text-2xl md:text-3xl font-bold text-foreground">Certifications</h2>
             </div>
             <div className="space-y-3">
               {certifications.map((cert, i) => (
-                <div key={i} className="flex items-center justify-between gap-4 p-4 rounded-xl border border-border bg-surface">
+                <div key={i} className="flex items-center justify-between gap-4 p-4 rounded-xl border border-border bg-surface hover:border-primary/25 transition-colors duration-300">
                   <div>
                     <h3 className="text-sm font-semibold text-foreground">{cert.name}</h3>
                     <p className="text-xs text-subtle mt-0.5">{cert.issuer}</p>

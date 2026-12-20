@@ -32,9 +32,9 @@ export default function AnimatedCounter({ target, suffix = "", label, icon, dura
       initial={{ opacity: 0, scale: 0.8 }}
       animate={isInView ? { opacity: 1, scale: 1 } : {}}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      className="flex flex-col items-center p-6 rounded-2xl bg-surface border border-border"
+      className="flex flex-col items-center p-6 rounded-2xl bg-surface border border-border hover:border-primary/30 transition-colors duration-300"
     >
-      <div className="text-foreground mb-3">{icon}</div>
+      <div className="text-primary mb-3">{icon}</div>
       <span className="text-3xl md:text-4xl font-black text-foreground">
         {count}{suffix}
       </span>

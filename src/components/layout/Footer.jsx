@@ -6,8 +6,8 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between text-muted text-sm">
         <p>© {new Date().getFullYear()} Saurabh Singh. All rights reserved.</p>
         <div className="flex space-x-6 mt-4 md:mt-0">
-          <a href="https://github.com/Sourabh7singh" target="_blank" className="hover:text-foreground hover:scale-105 transition-all">GitHub</a>
-          <a href="https://www.linkedin.com/in/saurabh-singh-6458451b2" target="_blank" className="hover:text-foreground hover:scale-105 transition-all">LinkedIn</a>
+          <a href="https://github.com/Sourabh7singh" target="_blank" className="hover:text-primary hover:scale-105 transition-all">GitHub</a>
+          <a href="https://www.linkedin.com/in/saurabh-singh-6458451b2" target="_blank" className="hover:text-primary hover:scale-105 transition-all">LinkedIn</a>
         </div>
       </div>
     </footer>
