@@ -1,9 +1,19 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Code2, Server, Wrench, Sparkles, Coffee, Rocket, Layers, GitBranch, Briefcase, GraduationCap, Award } from "lucide-react";
+import { Code2, Server, Cloud, Wrench, Sparkles, Coffee, Rocket, Layers, GitBranch, Briefcase, GraduationCap, Award } from "lucide-react";
 import AnimatedCounter from "../../components/AnimatedCounter";
 import { skills, journey, experience, education, certifications } from "@/data/constants";
+import OdometerText from "../../components/OdometerText";
+
+// Works immediately. Once you add `Cloud` to skills in constants.js, that list is used instead.
+const cloudSkills = skills.Cloud ?? [
+  "AWS Lambda",
+  "Amazon EC2",
+  "Amazon S3",
+  "Amazon SES",
+  "Serverless Architecture",
+];
 
 export default function AboutPage() {
   const containerVariants = {
@@ -16,6 +26,12 @@ export default function AboutPage() {
     visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
   };
 
+  const skillGroups = [
+    { title: "Frontend", icon: Code2, items: skills.Frontend },
+    { title: "Backend", icon: Server, items: skills.Backend },
+    { title: "Cloud & AWS", icon: Cloud, items: cloudSkills },
+    { title: "Tools & Architecture", icon: Wrench, items: skills.Tools },
+  ];
 
   return (
     <main className="min-h-screen px-6 md:px-16 py-16 md:py-24 bg-background text-foreground relative z-[2]">
@@ -26,16 +42,12 @@ export default function AboutPage() {
           transition={{ duration: 0.6 }}
           className="mb-16 text-center md:text-left"
         >
-          <motion.span
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 0.1, duration: 0.5 }}
-            className="inline-block px-4 py-1.5 mb-6 text-xs font-bold tracking-[0.2em] uppercase text-primary border border-primary/25 rounded-full bg-primary/10"
-          >
-            About
-          </motion.span>
+          {/* 
           <h1 className="text-3xl md:text-6xl font-extrabold mb-6 tracking-tight text-foreground">
             About <span className="text-primary">Me</span>
+          </h1> */}
+          <h1 className="text-3xl md:text-6xl font-extrabold mb-6 tracking-tight text-foreground">
+            <OdometerText parts={[{ text: "About " }, { text: "Me", className: "text-primary" }]} />
           </h1>
         </motion.div>
 
@@ -60,6 +72,9 @@ export default function AboutPage() {
             </p>
             <p>
               I thrive on architecting full digital ecosystems. Whether it's designing a polished glassmorphism interface with Next.js or engineering a real-time hyper-local platform utilizing Socket.io and Redis, I love solving complex engineering challenges.
+            </p>
+            <p>
+              On the cloud side, I build and run serverless APIs on <span className="text-foreground font-semibold">AWS Lambda</span> handling 1000+ requests per second, host services on <span className="text-foreground font-semibold">EC2</span>, store files in <span className="text-foreground font-semibold">S3</span>, and send automated uptime alerts through <span className="text-foreground font-semibold">SES</span>.
             </p>
             <div className="flex items-center gap-3 mt-8 p-5 rounded-2xl bg-surface border border-border">
               <Sparkles className="text-primary w-8 h-8 flex-shrink-0" />
@@ -104,62 +119,29 @@ export default function AboutPage() {
             animate="visible"
             className="space-y-8"
           >
-            {/* Frontend */}
-            <motion.div variants={itemVariants} className="p-6 rounded-2xl border border-border bg-surface shadow-sm hover:border-primary/30 transition-colors duration-300">
-              <div className="flex items-center gap-3 mb-4">
-                <Code2 className="text-primary" />
-                <h3 className="text-xl font-bold text-foreground">Frontend</h3>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {skills.Frontend.map((skill, i) => (
-                  <motion.span
-                    key={i}
-                    whileHover={{ scale: 1.1, y: -2 }}
-                    className="px-3 py-1.5 text-xs font-semibold rounded-full bg-surface-2 text-foreground border border-border cursor-default hover:border-primary/50 hover:bg-primary/5 transition-colors"
-                  >
-                    {skill}
-                  </motion.span>
-                ))}
-              </div>
-            </motion.div>
-
-            {/* Backend */}
-            <motion.div variants={itemVariants} className="p-6 rounded-2xl border border-border bg-surface shadow-sm hover:border-primary/30 transition-colors duration-300">
-              <div className="flex items-center gap-3 mb-4">
-                <Server className="text-primary" />
-                <h3 className="text-xl font-bold text-foreground">Backend</h3>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {skills.Backend.map((skill, i) => (
-                  <motion.span
-                    key={i}
-                    whileHover={{ scale: 1.1, y: -2 }}
-                    className="px-3 py-1.5 text-xs font-semibold rounded-full bg-surface-2 text-foreground border border-border cursor-default hover:border-primary/50 hover:bg-primary/5 transition-colors"
-                  >
-                    {skill}
-                  </motion.span>
-                ))}
-              </div>
-            </motion.div>
-
-            {/* Tools */}
-            <motion.div variants={itemVariants} className="p-6 rounded-2xl border border-border bg-surface shadow-sm hover:border-primary/30 transition-colors duration-300">
-              <div className="flex items-center gap-3 mb-4">
-                <Wrench className="text-primary" />
-                <h3 className="text-xl font-bold text-foreground">Tools & Architecture</h3>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {skills.Tools.map((skill, i) => (
-                  <motion.span
-                    key={i}
-                    whileHover={{ scale: 1.1, y: -2 }}
-                    className="px-3 py-1.5 text-xs font-semibold rounded-full bg-surface-2 text-foreground border border-border cursor-default hover:border-primary/50 hover:bg-primary/5 transition-colors"
-                  >
-                    {skill}
-                  </motion.span>
-                ))}
-              </div>
-            </motion.div>
+            {skillGroups.map(({ title, icon: Icon, items }) => (
+              <motion.div
+                key={title}
+                variants={itemVariants}
+                className="p-6 rounded-2xl border border-border bg-surface shadow-sm hover:border-primary/30 transition-colors duration-300"
+              >
+                <div className="flex items-center gap-3 mb-4">
+                  <Icon className="text-primary" />
+                  <h3 className="text-xl font-bold text-foreground">{title}</h3>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  {items.map((skill, i) => (
+                    <motion.span
+                      key={i}
+                      whileHover={{ scale: 1.1, y: -2 }}
+                      className="px-3 py-1.5 text-xs font-semibold rounded-full bg-surface-2 text-foreground border border-border cursor-default hover:border-primary/50 hover:bg-primary/5 transition-colors"
+                    >
+                      {skill}
+                    </motion.span>
+                  ))}
+                </div>
+              </motion.div>
+            ))}
           </motion.div>
         </div>
 

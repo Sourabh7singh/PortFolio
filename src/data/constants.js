@@ -150,7 +150,7 @@ export const projects = [
     ],
     github: "https://github.com/Sourabh7singh/DigitRecognitionSystem",
   },
-    {
+  {
     title: "Alice in Wonderland RAG",
     description:
       "A high-precision Retrieval-Augmented Generation pipeline built over Alice's Adventures in Wonderland. Combines LangChain, ChromaDB, BGE embeddings, and Gemini to deliver fact-grounded answers, handle false-premise trick questions, and manage local database persistence automatically.",
@@ -233,7 +233,14 @@ export const skills = {
     "LangChain",
     "Vercel",
     "Figma"
-  ]
+  ],
+  Cloud: [
+    "AWS Lambda", 
+    "Amazon EC2", 
+    "Amazon S3", 
+    "Amazon SES", 
+    "Serverless Architecture"
+  ],
 };
 
 export const experience = [
@@ -299,3 +306,9 @@ export const journey = [
   { year: "2023", title: "Full Stack Projects", desc: "Built multiple MERN stack applications and explored modern web development" },
   { year: "2022", title: "Started Learning Web Development", desc: "Began with HTML, CSS and JavaScript" },
 ];
+
+
+export const EMAIL = "souravhsingh2002@gmail.com";
+export const GITHUB = "https://github.com/Sourabh7singh";
+export const LINKEDIN = "https://linkedin.com/in/saurabh-singh-6458451b2";
+export const RESUME = "/Saurabh_Singh_Developer.pdf";

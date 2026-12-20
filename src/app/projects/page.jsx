@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { projects } from "../../data/constants";
 import ProjectCard from "../../components/ProjectCard";
+import OdometerText from "@/components/OdometerText";
 
 export default function Projects() {
   return (
@@ -20,16 +21,20 @@ export default function Projects() {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="mb-20 text-center"
         >
-          <motion.span
+          {/* <motion.span
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.2, duration: 0.5 }}
             className="inline-block px-4 py-1.5 mb-6 text-xs font-bold tracking-[0.2em] uppercase text-primary border border-primary/25 rounded-full bg-primary/10"
           >
             Portfolio
-          </motion.span>
-          <h1 className="text-4xl md:text-7xl font-black mb-8 tracking-tighter text-foreground">
+          </motion.span> */}
+          {/* <h1 className="text-4xl md:text-7xl font-black mb-8 tracking-tighter text-foreground">
             Creative <span className="text-primary">Showcase</span>
+          </h1> */}
+
+          <h1 className="text-4xl md:text-7xl font-black mb-8 tracking-tighter text-foreground">
+            <OdometerText parts={[{ text: "Creative  " }, { text: "Showcase", className: "text-primary" }]} />
           </h1>
           <p className="text-muted text-base md:text-xl max-w-3xl mx-auto leading-relaxed font-medium">
             A curated selection of my most impactful work, ranging from complex full-stack architectures to refined frontend experiences.
