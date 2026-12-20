@@ -149,6 +149,45 @@ export const projects = [
       "Gunicorn",
     ],
     github: "https://github.com/Sourabh7singh/DigitRecognitionSystem",
+  },
+    {
+    title: "Alice in Wonderland RAG",
+    description:
+      "A high-precision Retrieval-Augmented Generation pipeline built over Alice's Adventures in Wonderland. Combines LangChain, ChromaDB, BGE embeddings, and Gemini to deliver fact-grounded answers, handle false-premise trick questions, and manage local database persistence automatically.",
+    features: [
+      "Auto-initialization of the vector database (loads, chunks, and indexes the text if missing)",
+      "Chapter-aware chunking using Markdown header splitting plus 800-character chunks with 100-character overlap",
+      "Maximal Marginal Relevance (MMR) retrieval to balance relevance and chunk diversity",
+      "BGE query prefixing for higher semantic search precision",
+      "Graceful handling of false-premise questions with fact-grounded answers",
+      "Secure API key management via environment variables",
+    ],
+    tech: [
+      "Python",
+      "LangChain",
+      "ChromaDB",
+      "BAAI/bge-base-en-v1.5 (HuggingFace)",
+      "Google Gemini 2.5 Flash (google-genai)",
+      "python-dotenv",
+    ],
+    github: "https://github.com/Sourabh7singh/alice-in-wonderland-rag",
+  },
+
+  {
+    title: "MongoForge",
+    description:
+      "A Django-inspired MongoDB ODM for Python. Define document schemas as classes with typed fields, validate data automatically, and run CRUD operations through a clean manager API, built on top of PyMongo.",
+    features: [
+      "Declarative schemas with 10 built-in field types and an extensible base field",
+      "Rich validation: required, min/max length and value, regex, choices, and custom validators",
+      "Django-style filter operators such as age__gte, name__in, and status__ne",
+      "Metaclass-based field collection, model inheritance, and abstract models",
+      "Manager API for create, bulk_create, filter, get, update, and delete operations",
+      "Auto timestamps and to_mongo/from_mongo serialization",
+      "148 tests that run without a live database, using mongomock",
+    ],
+    tech: ["Python", "PyMongo", "python-dotenv", "pytest", "mongomock"],
+    github: "https://github.com/Sourabh7singh/MongoForge",
   }
 ];
 
